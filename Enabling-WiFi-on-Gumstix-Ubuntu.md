@@ -1,3 +1,20 @@
+## Method 1
+Edit `/etc/network/interfaces`, replacing any references to the wireless interface `wlan0` with
+
+    allow-hotplug wlan0
+    iface wlan0 inet dhcp
+        wpa-conf /etc/wpa_supplicant.conf
+
+Edit `/etc/wpa_supplicant.conf`, adding information about your wifi access points(s)
+
+    network={
+        ssid="your_access_point_ssid_here"
+        psk="you_access_point_passcode_here"
+     }
+ 
+`reboot`.  Confirm an ip address was assigned with `ifconfig `
+
+## Method 2
 First create a wpa_supplicant-wlan0.conf:
 
     $ sudo wpa_passphrase MyNetwork MyPassword > ./wpa_supplicant-wlan0.conf
